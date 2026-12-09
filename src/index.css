@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #B45309;
+  --color-on-accent: #FFFFFF;
+  --color-success: #15803D;
+  --color-on-success: #FFFFFF;
+  --color-warning: #B45309;
+  --color-on-warning: #FFFFFF;
+
+  --color-light-primary: #004343;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #0F5C5C;
+  --color-light-on-primary-container: #90D2D1;
+  --color-light-secondary: #4B6362;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #CBE5E4;
+  --color-light-on-secondary-container: #4F6767;
+  --color-light-tertiary: #5E2F16;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #7A452A;
+  --color-light-on-tertiary-container: #FFB693;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+
+  --color-light-background: #F8FAF9;
+  --color-light-on-background: #191C1C;
+  --color-light-surface: #F8FAF9;
+  --color-light-surface-dim: #D8DADA;
+  --color-light-surface-bright: #F8FAF9;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F2F4F3;
+  --color-light-surface-container: #ECEEED;
+  --color-light-surface-container-high: #E6E9E8;
+  --color-light-surface-container-highest: #E1E3E2;
+  --color-light-on-surface: #191C1C;
+  --color-light-surface-variant: #DBE4E4;
+  --color-light-on-surface-variant: #3F4948;
+  --color-light-outline: #6F7978;
+  --color-light-outline-variant: #BFC8C8;
+
+  --font-display: "Alatsi", sans-serif;
+  --font-headline: "Alatsi", sans-serif;
+  --font-title: "Instrument Sans", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-label: "Instrument Sans", sans-serif;
+  --font-mono: "Red Hat Mono", monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-light-surface);
+    color: var(--color-light-on-surface);
+    font-family: var(--font-body);
+  }
+}

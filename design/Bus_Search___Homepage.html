@@ -1,0 +1,430 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wayline Transit — Bus Search &amp; Booking</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="56dffd1ed81d5b56===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B45309',
+        'on-accent': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#004343',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F5C5C',
+        'light-on-primary-container': '#90D2D1',
+        'light-secondary': '#4B6362',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CBE5E4',
+        'light-on-secondary-container': '#4F6767',
+        'light-tertiary': '#5E2F16',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#7A452A',
+        'light-on-tertiary-container': '#FFB693',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF9',
+        'light-on-background': '#191C1C',
+        'light-surface': '#F8FAF9',
+        'light-surface-dim': '#D8DADA',
+        'light-surface-bright': '#F8FAF9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F3',
+        'light-surface-container': '#ECEEED',
+        'light-surface-container-high': '#E6E9E8',
+        'light-surface-container-highest': '#E1E3E2',
+        'light-on-surface': '#191C1C',
+        'light-surface-variant': '#DBE4E4',
+        'light-on-surface-variant': '#3F4948',
+        'light-outline': '#6F7978',
+        'light-outline-variant': '#BFC8C8',
+        'light-inverse-surface': '#2E3131',
+        'light-inverse-on-surface': '#EFF1F0',
+        'light-inverse-primary': '#90D2D1',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#90D2D1',
+        'dark-on-primary': '#003737',
+        'dark-primary-container': '#0F5C5C',
+        'dark-on-primary-container': '#90D2D1',
+        'dark-secondary': '#B2CBCB',
+        'dark-on-secondary': '#1D3434',
+        'dark-secondary-container': '#334B4B',
+        'dark-on-secondary-container': '#A1BAB9',
+        'dark-tertiary': '#FFB693',
+        'dark-on-tertiary': '#50240B',
+        'dark-tertiary-container': '#7A452A',
+        'dark-on-tertiary-container': '#FFB693',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111414',
+        'dark-on-background': '#E1E3E2',
+        'dark-surface': '#111414',
+        'dark-surface-dim': '#111414',
+        'dark-surface-bright': '#363A3A',
+        'dark-surface-container-lowest': '#0B0F0F',
+        'dark-surface-container-low': '#191C1C',
+        'dark-surface-container': '#1D2020',
+        'dark-surface-container-high': '#272B2A',
+        'dark-surface-container-highest': '#323535',
+        'dark-on-surface': '#E1E3E2',
+        'dark-surface-variant': '#3F4948',
+        'dark-on-surface-variant': '#BFC8C8',
+        'dark-outline': '#899392',
+        'dark-outline-variant': '#3F4948',
+        'dark-inverse-surface': '#E1E3E2',
+        'dark-inverse-on-surface': '#2E3131',
+        'dark-inverse-primary': '#216868',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alatsi"', 'sans-serif'],
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Shared Passenger Navigation Shell -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../bus-search-home/BusSearchHome.html" class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">directions_bus</span>
+          </span>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tracking-tight">Wayline Transit</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../bus-search-home/BusSearchHome.html" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-5">Search Buses</a>
+          <a href="../seat-selection-booking/SeatSelectionBooking.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-5 transition-colors duration-state-change">My Bookings</a>
+          <a href="../admin-dashboard/AdminDashboard.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-5 transition-colors duration-state-change">Admin Ops</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../login-register/LoginRegister.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign In</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero & Route Search Bar -->
+      <section class="bg-light-primary text-light-on-primary py-section">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="max-w-2xl flex flex-col gap-gutter-sm">
+            <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-balance">
+              Intercity bus booking, built like a departure board.
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary-container text-pretty">
+              Search live schedules, pick your exact seat on the coach layout, and receive an instant verified ticket ID.
+            </p>
+          </div>
+
+          <!-- Search Form Card -->
+          <form id="busSearchForm" class="bg-light-surface-container-lowest text-light-on-surface rounded-md border border-light-outline-variant p-gutter-md md:p-gutter-lg shadow-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="md:col-span-3 flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">From (Source)</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">departure_board</span>
+                <select id="sourceInput" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-3 py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="All">All Departure Cities</option>
+                  <option value="Boston, MA" selected>Boston, MA</option>
+                  <option value="New York, NY">New York, NY</option>
+                  <option value="Austin, TX">Austin, TX</option>
+                  <option value="Chicago, IL">Chicago, IL</option>
+                </select>
+              </div>
+            </label>
+
+            <div class="md:col-span-1 flex items-center justify-center pb-1">
+              <button id="swapBtn" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Swap source and destination" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]">swap_horiz</span>
+              </button>
+            </div>
+
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="md:col-span-3 flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">To (Destination)</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">location_on</span>
+                <select id="destInput" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-3 py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="All">All Destinations</option>
+                  <option value="New York, NY" selected>New York, NY</option>
+                  <option value="Boston, MA">Boston, MA</option>
+                  <option value="Dallas, TX">Dallas, TX</option>
+                  <option value="Detroit, MI">Detroit, MI</option>
+                </select>
+              </div>
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="md:col-span-3 flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Journey Date</span>
+              <input id="dateInput" type="date" value="2026-12-10" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <div class="md:col-span-2">
+              <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Search Buses</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Available Buses Section -->
+      <section class="max-w-7xl mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Available Buses</h2>
+            <p id="resultSummary" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Showing 4 scheduled coaches for Boston, MA → New York, NY on Dec 10, 2026</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" data-filter="All" class="filter-chip px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">All Coaches</button>
+            <button type="button" data-filter="AC Sleeper" class="filter-chip px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">AC Sleeper</button>
+            <button type="button" data-filter="Express Seater" class="filter-chip px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">Express Seater</button>
+            <button type="button" data-filter="Luxury Coach" class="filter-chip px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">Luxury Coach</button>
+          </div>
+        </div>
+
+        <!-- Bus Results List -->
+        <div id="busResults" class="grid grid-cols-1 gap-gutter-md">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Quick Corridor Shortcuts -->
+        <div class="pt-gutter-lg border-t border-light-outline-variant flex flex-col gap-gutter-md">
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Popular Intercity Corridors</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <button type="button" onclick="quickRoute(&#39;Boston, MA&#39;,&#39;New York, NY&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="text-left rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md hover:border-light-primary transition-colors duration-state-change">
+              <div class="flex items-center justify-between mb-1">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Boston → New York</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">$34.00</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">4h 15m avg • 12 daily departures</p>
+            </button>
+
+            <button type="button" onclick="quickRoute(&#39;Austin, TX&#39;,&#39;Dallas, TX&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="text-left rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md hover:border-light-primary transition-colors duration-state-change">
+              <div class="flex items-center justify-between mb-1">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Austin → Dallas</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">$28.00</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">3h 20m avg • 8 daily departures</p>
+            </button>
+
+            <button type="button" onclick="quickRoute(&#39;Chicago, IL&#39;,&#39;Detroit, MI&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="text-left rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md hover:border-light-primary transition-colors duration-state-change">
+              <div class="flex items-center justify-between mb-1">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Chicago → Detroit</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">$31.00</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">4h 40m avg • 6 daily departures</p>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-light-surface-container-low border-t border-light-outline-variant py-gutter-lg">
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Wayline Transit Operations • Smart Bus Ticket Booking &amp; Fleet Management</p>
+        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Java Spring Boot + MySQL Ready</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const busesData = [
+      { id: "WL-402", name: "Volvo 9700 Express", type: "Express Seater", source: "Boston, MA", dest: "New York, NY", dep: "08:30 AM", arr: "12:45 PM", duration: "4h 15m", gate: "BAY 04", price: 38.00, seatsLeft: 14, totalSeats: 40, amenities: "Wi-Fi • USB-C • Restroom" },
+      { id: "WL-518", name: "Mercedes Tourismo", type: "AC Sleeper", source: "Boston, MA", dest: "New York, NY", dep: "11:15 AM", arr: "03:30 PM", duration: "4h 15m", gate: "BAY 02", price: 52.00, seatsLeft: 4, totalSeats: 32, amenities: "Lie-Flat • Wi-Fi • Power" },
+      { id: "WL-609", name: "Prevost H3-45", type: "Luxury Coach", source: "Boston, MA", dest: "New York, NY", dep: "02:45 PM", arr: "07:05 PM", duration: "4h 20m", gate: "BAY 07", price: 45.00, seatsLeft: 19, totalSeats: 36, amenities: "Extra Legroom • Wi-Fi" },
+      { id: "WL-712", name: "Setra S417 TopClass", type: "Express Seater", source: "Boston, MA", dest: "New York, NY", dep: "06:00 PM", arr: "10:10 PM", duration: "4h 10m", gate: "BAY 01", price: 34.00, seatsLeft: 22, totalSeats: 40, amenities: "Wi-Fi • AC • Power" },
+      { id: "WL-204", name: "MCI J4500", type: "Express Seater", source: "Austin, TX", dest: "Dallas, TX", dep: "09:00 AM", arr: "12:20 PM", duration: "3h 20m", gate: "BAY 03", price: 28.00, seatsLeft: 16, totalSeats: 40, amenities: "Wi-Fi • USB-C" },
+      { id: "WL-305", name: "Volvo 9800", type: "AC Sleeper", source: "Chicago, IL", dest: "Detroit, MI", dep: "10:30 AM", arr: "03:10 PM", duration: "4h 40m", gate: "BAY 05", price: 31.00, seatsLeft: 9, totalSeats: 32, amenities: "Recliner • Wi-Fi • AC" }
+    ];
+
+    let activeTypeFilter = "All";
+
+    function renderBuses() {
+      const src = document.getElementById("sourceInput").value;
+      const dst = document.getElementById("destInput").value;
+      const dateVal = document.getElementById("dateInput").value;
+
+      const filtered = busesData.filter(b => {
+        const matchSrc = src === "All" || b.source === src;
+        const matchDst = dst === "All" || b.dest === dst;
+        const matchType = activeTypeFilter === "All" || b.type === activeTypeFilter;
+        return matchSrc && matchDst && matchType;
+      });
+
+      const summary = document.getElementById("resultSummary");
+      summary.textContent = `Showing ${filtered.length} scheduled coach${filtered.length === 1 ? "" : "es"} for ${src} → ${dst} on ${dateVal}`;
+
+      const container = document.getElementById("busResults");
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[36px] text-light-on-surface-variant">directions_bus</span>
+            <p class="font-title text-title-md text-light-on-surface">No coaches match this route filter</p>
+            <p class="font-body text-body-md text-light-on-surface-variant">Try selecting All Departure Cities or swapping your corridor.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(b => {
+        const lowSeats = b.seatsLeft <= 5;
+        const badgeClass = lowSeats
+          ? "bg-warning text-on-warning"
+          : "bg-light-secondary-container text-light-on-secondary-container";
+        return `
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
+            <div class="md:col-span-4 flex flex-col gap-1">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface">${b.id}</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">${b.type}</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">${b.name}</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">${b.amenities} • ${b.gate}</p>
+            </div>
+
+            <div class="md:col-span-4 flex items-center justify-between gap-gutter-sm">
+              <div>
+                <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">${b.dep}</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">${b.source}</p>
+              </div>
+              <div class="flex flex-col items-center">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${b.duration}</span>
+                <span class="material-symbols-outlined text-[18px] text-light-primary">arrow_forward</span>
+              </div>
+              <div class="text-right">
+                <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">${b.arr}</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">${b.dest}</p>
+              </div>
+            </div>
+
+            <div class="md:col-span-4 flex items-center justify-between md:justify-end gap-gutter-md border-t md:border-t-0 pt-gutter-sm md:pt-0 border-light-outline-variant">
+              <div class="flex flex-col md:items-end gap-1">
+                <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-primary tabular-nums">$${b.price.toFixed(2)}</span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full ${badgeClass} font-label text-label-md tabular-nums">${b.seatsLeft} seats left</span>
+              </div>
+              <a href="../seat-selection-booking/SeatSelectionBooking.html?bus=${b.id}" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Select Seats</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("busSearchForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      renderBuses();
+    });
+
+    document.getElementById("swapBtn").addEventListener("click", function () {
+      const s = document.getElementById("sourceInput");
+      const d = document.getElementById("destInput");
+      const tmp = s.value;
+      s.value = d.value;
+      d.value = tmp;
+      renderBuses();
+    });
+
+    document.querySelectorAll(".filter-chip").forEach(btn => {
+      btn.addEventListener("click", function () {
+        activeTypeFilter = this.dataset.filter;
+        document.querySelectorAll(".filter-chip").forEach(c => {
+          c.className = "filter-chip px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md";
+        });
+        this.className = "filter-chip px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md";
+        renderBuses();
+      });
+    });
+
+    function quickRoute(src, dst) {
+      document.getElementById("sourceInput").value = src;
+      document.getElementById("destInput").value = dst;
+      renderBuses();
+    }
+
+    renderBuses();
+  </script>
+
+
+</body></html>

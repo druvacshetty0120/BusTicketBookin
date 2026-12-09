@@ -1,0 +1,6 @@
+{
+  "name": "Wayline Transit",
+  "description": "Intercity bus ticket booking, interactive coach seat selection, and fleet transportation operations dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
